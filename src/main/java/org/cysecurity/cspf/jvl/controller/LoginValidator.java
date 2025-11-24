@@ -95,6 +95,16 @@ public class LoginValidator extends HttpServlet {
         processRequest(request, response);
     }
 
+           String userId = request.getParameter("userId");
+           if (userId != null) {
+               try {
+                   Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/vulnerableDB", "root", "password");
+                   Statement stmt = conn.createStatement();
+                   String query = "SELECT * FROM users WHERE id = '" + userId + "'";
+                   ResultSet rs = stmt.executeQuery(query);
+                   while (rs.next()) {
+                       out.println("User: " + rs.getString("username"));
+ 
     /**
      * Handles the HTTP <code>POST</code> method.
      *
