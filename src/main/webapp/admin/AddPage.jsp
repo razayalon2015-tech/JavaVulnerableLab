@@ -19,3 +19,7 @@
  }
  %>
  <%@ include file="/footer.jsp" %>
+
+
+           String userInput = request.getParameter("userInput"); // User input from request
+           String query = "SELECT * FROM users WHERE username = '" + userInput + "'"; // SQL Injection vulnerability
